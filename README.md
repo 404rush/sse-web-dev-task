@@ -1,6 +1,6 @@
-# Resume Studio
+# Resume Maker
 
-A resume builder made with HTML, CSS and JavaScript. It uses no libraries and no server.
+A resume builder made with HTML, CSS and JavaScript.
 
 **Live demo:** `https://404rush.github.io/sse-web-dev-task/`
 
@@ -30,7 +30,7 @@ To save a PDF, click **Download PDF**. In the print window, choose **Save as PDF
 | `script.js` | Live preview, add and remove cards, LocalStorage |
 
 - JavaScript reads the form each time the user types. Then it builds the preview with the DOM.
-- The data is saved as JSON in LocalStorage. It stays in the browser and is not sent anywhere.
+- The data is saved as JSON in LocalStorage.
 - `@media print` hides the form. Only the resume prints.
 
 Based on The Odin Project [Foundations course](https://www.theodinproject.com/paths/foundations/courses/foundations/).

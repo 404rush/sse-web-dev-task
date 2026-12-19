@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Studio</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <!-- The top bar has the title and the download button. -->
+    <header class="topbar">
+        <div>
+            <h1>Resume Studio</h1>
+            <p>Fill in the form. The resume changes while you type.</p>
+        </div>
+        <div class="top-buttons">
+            <span id="savedMessage">All changes saved</span>
+            <button type="button" id="downloadButton" class="download-button">Download PDF</button>
+        </div>
+    </header>
+
+    <main class="workspace">
+        <!-- The left side has the form. -->
+        <section class="editor">
+            <form id="resumeForm">
+
+                <div class="panel">
+                    <h2>Appearance</h2>
+                    <div class="three-columns">
+                        <label>Template
+                            <select id="templateSelect">
+                                <option value="modern">Modern</option>
+                                <option value="classic">Classic</option>
+                            </select>
+                        </label>
+                        <label>Accent colour
+                            <input type="color" id="accentColor" value="#4a55c9">
+                        </label>
+                        <label>Font
+                            <select id="fontSelect">
+                                <option value="Arial">Arial</option>
+                                <option value="Georgia">Georgia</option>
+                                <option value="Verdana">Verdana</option>
+                                <option value="Trebuchet MS">Trebuchet MS</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2>Personal details</h2>
+                    <label>Full name
+                        <input type="text" id="fullName" placeholder="Alex Morgan">
+                    </label>
+                    <label>Professional title
+                        <input type="text" id="jobTitle" placeholder="Web Developer">
+                    </label>
+                    <div class="two-columns">
+                        <label>Email
+                            <input type="email" id="email" placeholder="alex@email.com">
+                        </label>
+                        <label>Phone
+                            <input type="tel" id="phone" placeholder="+91 98765 43210">
+                        </label>
+                        <label>Location
+                            <input type="text" id="location" placeholder="City, Country">
+                        </label>
+                        <label>Website or LinkedIn
+                            <input type="text" id="website" placeholder="linkedin.com/in/alex">
+                        </label>
+                    </div>
+                    <label>Professional summary
+                        <textarea id="summary" rows="4" placeholder="Write 2 or 3 sentences about yourself."></textarea>
+                    </label>
+                </div>
+
+                <div class="panel">
+                    <h2>Education</h2>
+                    <!-- JavaScript puts the education cards in this div. -->
+                    <div id="educationList"></div>
+                    <button type="button" id="addEducation" class="add-button">+ Add education</button>
+                </div>
+
+                <div class="panel">
+                    <h2>Skills</h2>
+                    <label>Put a comma between the skills
+                        <textarea id="skills" rows="3" placeholder="HTML, CSS, JavaScript"></textarea>
+                    </label>
+                </div>
+
+                <div class="panel">
+                    <h2>Projects</h2>
+                    <div id="projectList"></div>
+                    <button type="button" id="addProject" class="add-button">+ Add project</button>
+                </div>
+
+                <div class="panel">
+                    <h2>Experience</h2>
+                    <div id="experienceList"></div>
+                    <button type="button" id="addExperience" class="add-button">+ Add experience</button>
+                </div>
+
+            </form>
+            <p class="note">Your data stays in this browser. It is not sent to a server.</p>
+        </section>
+
+        <!-- The right side has the resume preview. -->
+        <section class="preview-area">
+            <h2>Your resume</h2>
+            <div class="paper-wrap">
+                <article id="resumePreview" class="resume-paper modern"></article>
+            </div>
+            <p class="note preview-tip">Click Download PDF. Then choose "Save as PDF" in the print window.</p>
+        </section>
+    </main>
+</body>
+</html>

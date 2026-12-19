@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resume Studio</title>
+    <title>Resume Maker</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
 <body>
-    <!-- The top bar has the title and the download button. -->
+    <!-- The top bar has title and download button -->
     <header class="topbar">
         <div>
-            <h1>Resume Studio</h1>
+            <h1>Resume Maker</h1>
             <p>Fill in the form. The resume changes while you type.</p>
         </div>
         <div class="top-buttons">
@@ -21,7 +21,7 @@
     </header>
 
     <main class="workspace">
-        <!-- The left side has the form. -->
+        <!-- The left side has the form -->
         <section class="editor">
             <form id="resumeForm">
 
@@ -51,14 +51,14 @@
                 <div class="panel">
                     <h2>Personal details</h2>
                     <label>Full name
-                        <input type="text" id="fullName" placeholder="Alex Morgan">
+                        <input type="text" id="fullName" placeholder="Rahul Singh">
                     </label>
                     <label>Professional title
-                        <input type="text" id="jobTitle" placeholder="Web Developer">
+                        <input type="text" id="jobTitle" placeholder="Web Developer, AI Engineer, Data Scientist, etc">
                     </label>
                     <div class="two-columns">
                         <label>Email
-                            <input type="email" id="email" placeholder="alex@email.com">
+                            <input type="email" id="email" placeholder="rahul@gmail.com">
                         </label>
                         <label>Phone
                             <input type="tel" id="phone" placeholder="+91 98765 43210">
@@ -67,17 +67,17 @@
                             <input type="text" id="location" placeholder="City, Country">
                         </label>
                         <label>Website or LinkedIn
-                            <input type="text" id="website" placeholder="linkedin.com/in/alex">
+                            <input type="text" id="website" placeholder="linkedin.com/in/rahul or rahulsingh.com">
                         </label>
                     </div>
                     <label>Professional summary
-                        <textarea id="summary" rows="4" placeholder="Write 2 or 3 sentences about yourself."></textarea>
+                        <textarea id="summary" rows="4" placeholder="Write 2 or 3 sentences about yourself. For eg. role + years of experience + domain, your biggest win, value or role you’re targeting next, etc."></textarea>
                     </label>
                 </div>
 
                 <div class="panel">
                     <h2>Education</h2>
-                    <!-- JavaScript puts the education cards in this div. -->
+                    <!-- JavaScript puts the education cards in this div -->
                     <div id="educationList"></div>
                     <button type="button" id="addEducation" class="add-button">+ Add education</button>
                 </div>
@@ -85,7 +85,7 @@
                 <div class="panel">
                     <h2>Skills</h2>
                     <label>Put a comma between the skills
-                        <textarea id="skills" rows="3" placeholder="HTML, CSS, JavaScript"></textarea>
+                        <textarea id="skills" rows="3" placeholder="HTML, CSS, JavaScript, C, C++, Python, etc."></textarea>
                     </label>
                 </div>
 
@@ -102,7 +102,7 @@
                 </div>
 
             </form>
-            <p class="note">Your data stays in this browser. It is not sent to a server.</p>
+            <p class="note">This resume is made on the browser in real time. Data is saved in browser unless cookies are cleared.</p>
         </section>
 
         <!-- The right side has the resume preview. -->

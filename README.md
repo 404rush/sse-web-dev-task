@@ -1,6 +1,6 @@
 # Resume Maker
 
-A resume builder made with HTML, CSS and JavaScript.
+A simple resume builder made with HTML, CSS and JavaScript.
 
 **Live demo:** `https://404rush.github.io/sse-web-dev-task/`
 
@@ -15,9 +15,9 @@ A resume builder made with HTML, CSS and JavaScript.
 - Data is saved in LocalStorage
 - Works on phone and desktop
 
-## How to view
+---
 
-Open the live demo link. Or download the files and open `index.html` in a browser.
+Open the live demo link or download the files and open `index.html`.
 
 To save a PDF, click **Download PDF**. In the print window, choose **Save as PDF**. Turn off **Headers and footers**.
 

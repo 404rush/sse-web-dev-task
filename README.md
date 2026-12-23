@@ -2,7 +2,7 @@
 
 A simple resume builder made with HTML, CSS and JavaScript.
 
-**Live demo:** `https://404rush.github.io/sse-web-dev-task/`
+**Link:** `https://404rush.github.io/sse-web-dev-task/`
 
 ## Features
 

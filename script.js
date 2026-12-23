@@ -1,27 +1,29 @@
-// This program makes a resume from a form.
-// The preview changes when the user types.
-// The data is saved in LocalStorage, so a refresh does not delete it.
+// This program turns form into resume
+// The preview updates with the user typing.
+// User can download the resume as PDF.
+// The data is saved in LocalStorage.
+// I'll update comments later.
 
-const storage_key="resume_studio_saved";
+const storage_key="resume_saved";
 
-// These are the ids of the simple fields in the form.
+// IDs of the fields in the form
 const personal_ids=["fullName","jobTitle","email","phone","location","website","summary","skills"];
 
-// Each name below is the class of one field in a card.
+// name below is class of one field in a card
 const education_fields=["degree","school","date","details"];
 const project_fields=["name","description","link"];
 const experience_fields=["role","company","date","description"];
 
-// This is the HTML inside each card.
+// HTML inside each card
 const education_card_html=`
     <label>Degree or qualification
-        <input type="text" class="degree" placeholder="BSc Computer Science">
+        <input type="text" class="degree" placeholder="eg. BTech/BSc CS/IT/AIDS/etc.">
     </label>
     <label>School
-        <input type="text" class="school" placeholder="University name">
+        <input type="text" class="school" placeholder="University or college name">
     </label>
     <label>Year
-        <input type="text" class="date" placeholder="2023 - 2026">
+        <input type="text" class="date" placeholder="eg. 2023 - 2026">
     </label>
     <label>Details (optional)
         <textarea class="details" rows="2"></textarea>
@@ -29,30 +31,30 @@ const education_card_html=`
 
 const project_card_html=`
     <label>Project name
-        <input type="text" class="name" placeholder="Portfolio website">
+        <input type="text" class="name" placeholder="eg. Portfolio website, personal blog, etc.">
     </label>
     <label>Description
         <textarea class="description" rows="3" placeholder="What did you make? Which tools did you use?"></textarea>
     </label>
     <label>Link (optional)
-        <input type="text" class="link" placeholder="https://...">
+        <input type="text" class="link" placeholder="eg. https://...">
     </label>`;
 
 const experience_card_html=`
     <label>Job title
-        <input type="text" class="role" placeholder="Intern">
+        <input type="text" class="role" placeholder="eg. Intern">
     </label>
     <label>Company
         <input type="text" class="company" placeholder="Company name">
     </label>
     <label>Duration
-        <input type="text" class="date" placeholder="June 2025 - August 2025">
+        <input type="text" class="date" placeholder="eg. June 2025 - August 2025">
     </label>
     <label>Description
         <textarea class="description" rows="3"></textarea>
     </label>`;
 
-// These lines get the elements from the page.
+// Get  elements from  page
 const resume_form=document.querySelector("#resumeForm");
 const resume_preview=document.querySelector("#resumePreview");
 const saved_message=document.querySelector("#savedMessage");
@@ -61,8 +63,8 @@ const accent_input=document.querySelector("#accentColor");
 const font_select=document.querySelector("#fontSelect");
 
 
-// This function makes one element and puts text in it.
-// textContent is used, so the user cannot add HTML by mistake.
+// Function makes one element and puts text in it
+// textContent is used, user cannot add HTML by mistake
 function make_element(tag_name,class_name,text){
     const element=document.createElement(tag_name);
     element.className=class_name;
@@ -71,8 +73,8 @@ function make_element(tag_name,class_name,text){
 }
 
 
-// This function joins two texts with " | ".
-// If one text is empty, it gives only the other text.
+// Function joins two texts with " | "
+// If one text is empty, it gives only the other text
 function join_two(first_text,second_text){
     if(first_text!=="" && second_text!==""){
         return first_text+" | "+second_text;
@@ -81,7 +83,7 @@ function join_two(first_text,second_text){
 }
 
 
-// This function makes a section with a heading.
+// Function makes section with heading
 function make_section(heading_text){
     const section=make_element("section","resume-block","");
     section.appendChild(make_element("h2","",heading_text));
@@ -89,8 +91,8 @@ function make_section(heading_text){
 }
 
 
-// This function makes one resume item.
-// It adds a part only when the text is not empty.
+// Function makes one resume item
+// It adds a part only when the text is not empty
 function make_item(title,meta,description){
     const item=make_element("div","resume-item","");
     if(title!==""){
@@ -106,8 +108,8 @@ function make_item(title,meta,description){
 }
 
 
-// This function adds a card to a list in the form.
-// saved_values is used only when the page loads saved data.
+// Function adds a card to a list in the form
+// saved_values is used only when  page loads saved data
 function add_card(list_id,card_html,field_names,saved_values){
     const card=document.createElement("div");
     card.className="entry-card";
@@ -136,7 +138,7 @@ function add_card(list_id,card_html,field_names,saved_values){
 }
 
 
-// This function reads all the cards in a list.
+// Function reads all the cards in a list.
 // It gives an array. Each item in the array is one card.
 function read_cards(list_id,field_names){
     const cards=document.querySelectorAll("#"+list_id+" .entry-card");
@@ -155,11 +157,11 @@ function read_cards(list_id,field_names){
 }
 
 
-// This function reads the form, builds the resume and saves the data.
-// It runs each time the user changes something.
+// Function reads the form, builds the resume and saves the data
+// It runs each time the user changes something
 function update_preview(){
 
-    // Step 1: read the form.
+    // Step 1: read the form
     const data={};
     for(let i=0;i<personal_ids.length;i=i+1){
         data[personal_ids[i]]=document.querySelector("#"+personal_ids[i]).value.trim();
@@ -171,13 +173,13 @@ function update_preview(){
     data.accent=accent_input.value;
     data.font=font_select.value;
 
-    // Step 2: set the template, the colour and the font.
+    // Step 2: set the template, the colour and the font
     resume_preview.className="resume-paper "+data.template;
     resume_preview.style.fontFamily=data.font;
     resume_preview.style.setProperty("--accent",data.accent);
     resume_preview.innerHTML="";
 
-    // Step 3: build the header.
+    // Step 3: build the header
     const header=make_element("header","resume-header","");
 
     let name_text=data.fullName;
@@ -280,7 +282,7 @@ function update_preview(){
 }
 
 
-// This function puts the saved data back in the form.
+// Function puts the saved data back in the form
 // If there is no saved data, it adds one empty card to each list.
 function load_data(){
     const saved_text=localStorage.getItem(storage_key);
@@ -313,9 +315,9 @@ function load_data(){
 }
 
 
-// ----- Events -----
+// Events
 
-// The input event goes up from each field to the form.
+// The input event goes up from each field to the form
 // One listener on the form handles all the fields.
 resume_form.addEventListener("input",update_preview);
 
@@ -324,7 +326,7 @@ resume_form.addEventListener("submit",function(event){
     event.preventDefault();
 });
 
-// The three "Add" buttons.
+// The three "Add" buttons
 document.querySelector("#addEducation").addEventListener("click",function(){
     add_card("educationList",education_card_html,education_fields);
     update_preview();

@@ -8,11 +8,11 @@
     <script src="script.js" defer></script>
 </head>
 <body>
-    <!-- The top bar has title and download button -->
+    <!-- Top bar = title + download button -->
     <header class="topbar">
         <div>
             <h1>Resume Maker</h1>
-            <p>Fill in the form. The resume changes while you type.</p>
+            <p>Fill in the form. The resume updates while you type.</p>
         </div>
         <div class="top-buttons">
             <span id="savedMessage">All changes saved</span>
@@ -21,7 +21,7 @@
     </header>
 
     <main class="workspace">
-        <!-- The left side has the form -->
+        <!-- Left side = form -->
         <section class="editor">
             <form id="resumeForm">
 
@@ -35,7 +35,7 @@
                             </select>
                         </label>
                         <label>Accent colour
-                            <input type="color" id="accentColor" value="#4a55c9">
+                            <input type="color" id="accentColor" value="#2563EB">
                         </label>
                         <label>Font
                             <select id="fontSelect">
@@ -58,7 +58,7 @@
                     </label>
                     <div class="two-columns">
                         <label>Email
-                            <input type="email" id="email" placeholder="rahul@gmail.com">
+                            <input type="email" id="email" placeholder="rahul@email.com">
                         </label>
                         <label>Phone
                             <input type="tel" id="phone" placeholder="+91 98765 43210">
@@ -71,41 +71,43 @@
                         </label>
                     </div>
                     <label>Professional summary
-                        <textarea id="summary" rows="4" placeholder="Write 2 or 3 sentences about yourself. For eg. role + years of experience + domain, your biggest win, value or role you’re targeting next, etc."></textarea>
+                        <textarea id="summary" rows="4" placeholder="Write 2 or 3 sentences about yourself. For eg. role + years of experience + domain, your biggest win, value or role you're targeting next, etc."></textarea>
                     </label>
                 </div>
 
                 <div class="panel">
                     <h2>Education</h2>
-                    <!-- JavaScript puts the education cards in this div -->
+                    <!-- JS put education cards in this div -->
                     <div id="educationList"></div>
                     <button type="button" id="addEducation" class="add-button">+ Add education</button>
                 </div>
 
                 <div class="panel">
                     <h2>Skills</h2>
-                    <label>Put a comma between the skills
-                        <textarea id="skills" rows="3" placeholder="HTML, CSS, JavaScript, C, C++, Python, etc."></textarea>
+                    <label>Put a comma (,) between the skills
+                        <textarea id="skills" rows="3" placeholder="eg. HTML, CSS, JavaScript, C, C++, Python, etc."></textarea>
                     </label>
                 </div>
 
                 <div class="panel">
                     <h2>Projects</h2>
+                    <!-- JS put project cards in this div -->
                     <div id="projectList"></div>
                     <button type="button" id="addProject" class="add-button">+ Add project</button>
                 </div>
 
                 <div class="panel">
                     <h2>Experience</h2>
+                    <!-- JS put experience cards in this div -->    
                     <div id="experienceList"></div>
                     <button type="button" id="addExperience" class="add-button">+ Add experience</button>
                 </div>
 
             </form>
-            <p class="note">This resume is made on the browser in real time. Data is saved in browser unless cookies are cleared.</p>
+            <p class="note">Data is saved in browser unless you clear your cookies.</p>
         </section>
 
-        <!-- The right side has the resume preview. -->
+        <!-- Right side = resume preview. -->
         <section class="preview-area">
             <h2>Your resume</h2>
             <div class="paper-wrap">

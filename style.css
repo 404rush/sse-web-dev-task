@@ -1,8 +1,8 @@
-/* This file sets the colours, the layout and the print rules. */
+/* Sets colours, layout and print rules */
 
-/* The accent colour is stored in a variable. */
+/* Accent colour is stored in a variable */
 :root {
-    --accent: #4a55c9;
+    --accent: #2563EB;
 }
 
 * {
@@ -16,7 +16,7 @@ body {
     font-family: Arial, sans-serif;
 }
 
-/* ----- Top bar (Flexbox) ----- */
+/* Top bar (Flexbox) */
 .topbar {
     display: flex;
     justify-content: space-between;
@@ -58,7 +58,7 @@ body {
     cursor: pointer;
 }
 
-/* ----- Two columns: form on the left, preview on the right ----- */
+/*  Two columns: form on  left, preview on right */
 .workspace {
     display: flex;
     gap: 30px;
@@ -82,7 +82,7 @@ body {
     margin: 0 0 12px;
 }
 
-/* ----- Form ----- */
+/*  Resume preview  */
 .panel {
     margin-bottom: 15px;
     padding: 18px;
@@ -120,7 +120,7 @@ input[type="color"] {
     padding: 3px;
 }
 
-/* Grid puts the fields side by side. */
+/* Grid puts the fields side by side */
 .two-columns {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -163,7 +163,7 @@ input[type="color"] {
     color: #666666;
 }
 
-/* ----- Resume preview ----- */
+/*  Resume preview  */
 .paper-wrap {
     padding: 15px;
     border-radius: 10px;
@@ -258,7 +258,7 @@ input[type="color"] {
     font-style: italic;
 }
 
-/* The Classic template changes the header and the headings. */
+/* Classic template changes the header and the headings */
 .resume-paper.classic .resume-header {
     text-align: center;
     border-bottom: 1px solid #999999;
@@ -275,7 +275,7 @@ input[type="color"] {
     font-family: Georgia, serif;
 }
 
-/* ----- Small screens: one column ----- */
+/*  Small screens: one column  */
 @media (max-width: 800px) {
     .topbar {
         flex-direction: column;
@@ -302,7 +302,7 @@ input[type="color"] {
     }
 }
 
-/* ----- Print: only the resume goes on the A4 page ----- */
+/*  Print: only resume goes on the A4 page  */
 @page {
     size: A4;
     margin: 0;
@@ -313,7 +313,7 @@ input[type="color"] {
         background: white;
     }
 
-    /* Hide everything that is not the resume. */
+    /* Hide everything that is not the resume */
     .topbar, .editor, .preview-area h2, .preview-tip {
         display: none;
     }
@@ -332,7 +332,6 @@ input[type="color"] {
         background: white;
     }
 
-    /* 296mm, not 297mm. This stops a blank second page. */
     .resume-paper {
         max-width: none;
         min-height: 296mm;

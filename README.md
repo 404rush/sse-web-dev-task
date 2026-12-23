@@ -1,13 +1,15 @@
 # Resume Maker
 
-A responsive resume builder made with HTML, CSS and vanilla JavaScript.
+A simple resume builder made with HTML, CSS and JavaScript.
 
-- Edit personal details, education, skills, projects and experience.
-- Add or remove multiple education, project and experience entries.
-- See a live resume preview and switch between two templates.
-- Change the accent colour and font.
-- Save data in LocalStorage and print the resume as an A4 PDF.
+**Link:** `https://404rush.github.io/sse-web-dev-task/`
 
-Open `index.html` in a browser to use it. No installation is needed.
+## Features
 
-Based on topics from [The Odin Project Foundations](https://www.theodinproject.com/paths/foundations/courses/foundations/).
+- Form for personal details, education, skills, projects and experience
+- Add and remove many entries
+- Live preview that changes while you type
+- Two templates: Modern and Classic
+- Accent colour and font choice
+- Download as A4 PDF with print CSS
+- Data is saved in LocalStorage
